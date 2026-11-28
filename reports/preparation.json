@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-28",
+  "source_repository": "https://github.com/TarasFedorenkoFTV/paypilot-l11-eval",
+  "source_commit": "d6c471a79e3bb4da33756c6e1026d3366f98faf5",
+  "submission_origin": "https://github.com/roman-olshevskiy/paypilot-hw10.git",
+  "branch": "codex/hw10-ai-impact",
+  "source_history_preserved": true,
+  "runtime": "Local .venv, Python3.12.14",
+  "pytest": "9.2.0",
+  "pytest_cov": "7.1.0",
+  "initial_manual_pytest": {
+    "collected": 0,
+    "exit_code": 5,
+    "expected": true
+  },
+  "protected_files_sha256": {
+    "app/engines/fx.py": "b0a2262dc6b3da959bb9b87cdd9ee3a2f77447b6d4eb04ba78dd206cd88e51b2",
+    "app/engines/policy.py": "a1d17a111bb57181d065cd3f0f388ba62c68ed808c0fb7664090f1a2c11a8f91",
+    ".claude/settings.json": "5c02b6c508e896ea25d9c96a5c395d037b931cf7a9e8e29662e22257a6b79cc4",
+    "tests/manual/test_fx_manual.py": "76a93e54bbce174080f1460d2b9f8737bc37fc0e508c25ee0a4282e45a4966ce",
+    "requirements.txt": "4ecb09868698dc049c8c69adc1ce5cba0a797b2ea83bd7713b90343454fd214c"
+  },
+  "anthropic_key_available_in_ignored_local_env": true,
+  "anthropic_authentication_validated": false,
+  "generation_calls": 0,
+  "manual_baseline_written": false,
+  "git_push_performed": false,
+  "new_commit_created": false,
+  "claude_code_version": "2.1.326",
+  "claude_install_method": "Official native stable installer",
+  "claude_setup_source": "https://code.claude.com/docs/en/setup",
+  "claude_flags_verified": [
+    "--model",
+    "--allowedTools",
+    "--output-format"
+  ],
+  "environment_loader_verified": true,
+  "anthropic_key_loaded_without_printing": true,
+  "timer_started": false
+}
