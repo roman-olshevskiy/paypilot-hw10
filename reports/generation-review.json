@@ -19,9 +19,11 @@
     "planned_rewrites": 5,
     "completed_rewrites": 5,
     "review_minutes": 60,
-    "rewrite_minutes": null,
+    "rewrite_minutes": 30,
     "review_time_is_approximate": true,
-    "per_function_time_breakdown_available": false
+    "per_function_time_breakdown_available": false,
+    "rewrite_time_is_approximate": true,
+    "human_total_minutes_approx": 90
   },
   "rows": [
     {

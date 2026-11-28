@@ -1,0 +1,13 @@
+{
+  "scope": "Final local authored-document and evidence review",
+  "generic_forbidden_terms_matches": 0,
+  "report_unfilled_template_markers": 0,
+  "local_links_checked": 51,
+  "secrets_in_commit_candidates": 0,
+  "immutable_measurement_inputs_unchanged": true,
+  "original_mutation_reports": 3,
+  "fresh_clone_proof": "reports/clean-clone-check.json",
+  "timing_limitations": "User-confirmed sums only; approximately60review+30rewritten minutes; no individual timestamps or per-test breakdown. Original unaided human timer not claimed.",
+  "publication_status": "Not pushed; initial source main permission still needed",
+  "additional_provider_calls": 0
+}

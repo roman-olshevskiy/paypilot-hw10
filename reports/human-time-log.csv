@@ -1,3 +1,4 @@
 activity,item_id,start_utc,finish_utc,elapsed_minutes,method,notes
 baseline_local_authoring_and_review,,,,60,confirmed_total,Writing and review combined; individual durations and start/finish not recorded
 generated_review_all_24,,,,60,user_confirmed_approximate_total,Approximately one hour; no per-function breakdown; separate from baseline hour
+rewritten_review_and_completion_R01_R05,,,,30,user_confirmed_approximate_total,Confirmed on repeated question; per-test breakdown unavailable; separate from60min generated review

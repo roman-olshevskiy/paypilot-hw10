@@ -1,0 +1,30 @@
+{
+  "scope": "Fresh local Git clone, new venv installed from requirements; no .env or provider keys. Verification summary only; repeat mutation report intentionally not copied or committed.",
+  "clone_commit": "cedd496dab4541421187583f6b33d8025276b6e2",
+  "clean_before_and_after": true,
+  "test_results": [
+    {
+      "set": "manual",
+      "passed": 20,
+      "exit_code": 0
+    },
+    {
+      "set": "generated",
+      "passed": 32,
+      "exit_code": 0
+    },
+    {
+      "set": "rewritten",
+      "passed": 13,
+      "exit_code": 0
+    }
+  ],
+  "native_all_mutants": {
+    "killed": 12,
+    "total": 12,
+    "mutants_commit": "7a1d4c7",
+    "uncommitted": false
+  },
+  "new_provider_calls": 0,
+  "source_reports_unchanged": true
+}
