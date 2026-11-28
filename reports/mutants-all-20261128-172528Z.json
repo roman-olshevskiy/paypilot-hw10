@@ -1,0 +1,111 @@
+{
+  "set": "all",
+  "paths": [
+    "tests/manual",
+    "tests/generated"
+  ],
+  "started_at": "2026-11-28T19:25:28.885285+02:00",
+  "mutants_file": "mutants.toml",
+  "mutants_git": {
+    "committed_at": "2026-11-28T17:54:15+02:00",
+    "commit": "7a1d4c7",
+    "uncommitted": false,
+    "head": "babf075"
+  },
+  "killed": 12,
+  "total": 12,
+  "mutation_score": 1.0,
+  "by_class": {
+    "значення тіру": {
+      "total": 3,
+      "killed": 3
+    },
+    "межа EUR 1 000": {
+      "total": 3,
+      "killed": 3
+    },
+    "арифметика": {
+      "total": 3,
+      "killed": 3
+    },
+    "форма результату": {
+      "total": 3,
+      "killed": 3
+    }
+  },
+  "survived": [],
+  "rows": [
+    {
+      "id": "A-01",
+      "class": "значення тіру",
+      "description": "Спред tier2 завищено з 0.9% до 1.5%.",
+      "killed": true
+    },
+    {
+      "id": "A-02",
+      "class": "значення тіру",
+      "description": "Спред tier1 занижено з 1.5% до 0.9%.",
+      "killed": true
+    },
+    {
+      "id": "A-03",
+      "class": "значення тіру",
+      "description": "Спред tier3 завищено з 0.5% до 0.9%.",
+      "killed": true
+    },
+    {
+      "id": "B-01",
+      "class": "межа EUR 1 000",
+      "description": "Операція рівно на ліміті помилково обкладається спредом.",
+      "killed": true
+    },
+    {
+      "id": "B-02",
+      "class": "межа EUR 1 000",
+      "description": "Попереднє використання місячного ліміту не враховується.",
+      "killed": true
+    },
+    {
+      "id": "B-03",
+      "class": "межа EUR 1 000",
+      "description": "Безкоштовний ліміт tier2 занижено з EUR1000 до EUR999.",
+      "killed": true
+    },
+    {
+      "id": "C-01",
+      "class": "арифметика",
+      "description": "Крос-курс обернено: валютні коефіцієнти діляться у зворотному порядку.",
+      "killed": true
+    },
+    {
+      "id": "C-02",
+      "class": "арифметика",
+      "description": "Сума спреду занижена вдесятеро через хибний відсотковий дільник.",
+      "killed": true
+    },
+    {
+      "id": "C-03",
+      "class": "арифметика",
+      "description": "Спред додається до кінцевої суми замість відрахування.",
+      "killed": true
+    },
+    {
+      "id": "D-01",
+      "class": "форма результату",
+      "description": "Поле from_currency у результаті містить валюту призначення.",
+      "killed": true
+    },
+    {
+      "id": "D-02",
+      "class": "форма результату",
+      "description": "Прапорець застосування allowance інвертовано в результаті.",
+      "killed": true
+    },
+    {
+      "id": "D-03",
+      "class": "форма результату",
+      "description": "Серіалізація втрачає точність: два десяткові знаки замість шести.",
+      "killed": true
+    }
+  ]
+}

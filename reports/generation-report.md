@@ -7,7 +7,7 @@
 | Контрольний | 8 | 20 | 20 passed | 80% |
 | Generated | 24 | 32 | 32 passed | 100% |
 
-Генерація одна; оригінал закомічено як `c1ebcc9` без редагування. Спроби Grep по policy.py і Bash заблоковано. Тести перевірено окремим штатним pytest після коміту. Runtime-import policy у generated не є незалежним оракулом: потрібен журнал рев’ю й mutation score; поки їх немає.
+Генерація одна; оригінал закомічено як `c1ebcc9` без редагування. Спроби Grep по policy.py і Bash заблоковано. Тести перевірено окремим штатним pytest після коміту. Runtime-import policy у generated не є незалежним оракулом: журнал рев’ю та mutation score тепер збережено:11accepted/13rejected, generated8/12.
 
 [HTML](generation-report.html) · [Сирий generation.json](generation.json) · [JUnit](generated-pytest.xml) · [Порівняння покриття](coverage-comparison.json) · [Контрольний лог](coverage-manual.log) · [Generated-лог](coverage-generated.log).
 
@@ -49,3 +49,5 @@
 [Зрозумілий розбір усіх 24 сценаріїв](generated-test-guide.html).
 
 [Журнал рев’ю всіх24функцій](generation-review.html):11accepted,13rejected; часові поля ще не заповнені.
+
+[Результати mutation-прогонів](mutation-report.html).
