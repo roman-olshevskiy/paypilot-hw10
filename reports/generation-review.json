@@ -17,7 +17,7 @@
       "Рівень assertion": 1
     },
     "planned_rewrites": 5,
-    "completed_rewrites": 0,
+    "completed_rewrites": 5,
     "review_minutes": 60,
     "rewrite_minutes": null,
     "review_time_is_approximate": true,
@@ -32,11 +32,11 @@
       "verdict": "rejected",
       "criterion": "Оракул",
       "reason": "Очікуваний курс обчислено як відношення тих самих policy.RATES_TO_EUR, які читає fx.mid_rate. Незалежне очікуване для заявленого числового курсу відсутнє.",
-      "action": "Заплановано R-01: прямий mid_rate з фіксованими курсами з вимог; ще не переписано.",
+      "action": "Переписано локально як R-01 у tests/rewritten/test_fx_rewritten.py; 13/13 rewritten-кейсів зелені.",
       "planned_rewrite_id": "R-01",
       "review_minutes": null,
       "rewrite_minutes": null,
-      "rewrite_status": "planned"
+      "rewrite_status": "complete"
     },
     {
       "id": "G-02",
@@ -242,11 +242,11 @@
       "verdict": "rejected",
       "criterion": "Оракул",
       "reason": "Основна сума часткового спреду обчислюється копією формули charged_share і тарифом із runtime policy. Допоміжна нерівність не робить числовий еталон незалежним.",
-      "action": "Заплановано R-02: partial allowance з фіксованими входами та незалежними сумами; ще не переписано.",
+      "action": "Переписано локально як R-02 у tests/rewritten/test_fx_rewritten.py; 13/13 rewritten-кейсів зелені.",
       "planned_rewrite_id": "R-02",
       "review_minutes": null,
       "rewrite_minutes": null,
-      "rewrite_status": "planned"
+      "rewrite_status": "complete"
     },
     {
       "id": "G-17",
@@ -256,11 +256,11 @@
       "verdict": "rejected",
       "criterion": "Оракул",
       "reason": "Очікувана сума спреду зчитує тариф із тієї самої policy й обчислює його через q.gross. Сценарій вичерпаного ліміту в partial-режимі варто зберегти, але з незалежними числами.",
-      "action": "Заплановано R-03: вичерпаний ліміт/partial=True з фіксованою очікуваною сумою; ще не переписано.",
+      "action": "Переписано локально як R-03 у tests/rewritten/test_fx_rewritten.py; 13/13 rewritten-кейсів зелені.",
       "planned_rewrite_id": "R-03",
       "review_minutes": null,
       "rewrite_minutes": null,
-      "rewrite_status": "planned"
+      "rewrite_status": "complete"
     },
     {
       "id": "G-18",
@@ -326,11 +326,11 @@
       "verdict": "rejected",
       "criterion": "Оракул",
       "reason": "Flat і percent взято з runtime policy.TRANSFER_FEES; еталон total повторює ту саму формулу flat+amount*pct/100 та round. Самостійного тарифного еталона немає.",
-      "action": "Заплановано R-04: комісії transfer_fee з фіксованою таблицею очікуваних значень; ще не переписано.",
+      "action": "Переписано локально як R-04 у tests/rewritten/test_fx_rewritten.py; 13/13 rewritten-кейсів зелені.",
       "planned_rewrite_id": "R-04",
       "review_minutes": null,
       "rewrite_minutes": null,
-      "rewrite_status": "planned"
+      "rewrite_status": "complete"
     },
     {
       "id": "G-23",
@@ -340,11 +340,11 @@
       "verdict": "rejected",
       "criterion": "Оракул",
       "reason": "Для нульової суми очікувана flat-комісія все одно читається з тієї самої policy. Якщо flat помилково змінено, і функція, і тест приймуть це значення.",
-      "action": "Заплановано R-05: нульова сума з фіксованими flat-комісіями; ще не переписано.",
+      "action": "Переписано локально як R-05 у tests/rewritten/test_fx_rewritten.py; 13/13 rewritten-кейсів зелені.",
       "planned_rewrite_id": "R-05",
       "review_minutes": null,
       "rewrite_minutes": null,
-      "rewrite_status": "planned"
+      "rewrite_status": "complete"
     },
     {
       "id": "G-24",
