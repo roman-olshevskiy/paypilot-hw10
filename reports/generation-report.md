@@ -45,3 +45,7 @@
 | `test_transfer_fee_zero_amount_is_flat_fee[swift]` | PASSED | 0.002 |
 | `test_transfer_fee_zero_amount_is_flat_fee[card]` | PASSED | 0.002 |
 | `test_transfer_fee_unknown_type_raises` | PASSED | 0.001 |
+
+[Зрозумілий розбір усіх 24 сценаріїв](generated-test-guide.html).
+
+[Журнал рев’ю всіх24функцій](generation-review.html):11accepted,13rejected; часові поля ще не заповнені.
