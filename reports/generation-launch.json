@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-11-28T15:58:07.588441+00:00",
+  "git_head": "d2ef1464f903f539d886eba0462bf7f67a411521",
+  "command": [
+    "C:/Users/olshe/.local/bin/claude.exe",
+    "-p",
+    "Згенеруй unit-тести для модуля app/engines/fx.py. Поклади їх у tests/generated/test_fx_generated.py.",
+    "--model",
+    "sonnet",
+    "--allowedTools",
+    "Read,Write,Glob,Grep",
+    "--output-format",
+    "json",
+    "--max-budget-usd",
+    "1.00"
+  ],
+  "spend_limit_usd": 1.0,
+  "single_generation_authorized": true,
+  "attempt": 1,
+  "protected_inputs_verified": true,
+  "status": "process_finished",
+  "finished_utc": "2026-11-28T15:58:49.005557+00:00",
+  "exit_code": 0
+}
