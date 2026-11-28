@@ -1,0 +1,97 @@
+# L11: 12 fixed mutants, three per class. Commit before generation and mutation runs.
+
+[[mutant]]
+id = "A-01"
+class = "значення тіру"
+file = "app/engines/policy.py"
+find = "\"tier2\": 0.9"
+replace = "\"tier2\": 1.5"
+description = "Спред tier2 завищено з 0.9% до 1.5%."
+
+[[mutant]]
+id = "A-02"
+class = "значення тіру"
+file = "app/engines/policy.py"
+find = "\"tier1\": 1.5"
+replace = "\"tier1\": 0.9"
+description = "Спред tier1 занижено з 1.5% до 0.9%."
+
+[[mutant]]
+id = "A-03"
+class = "значення тіру"
+file = "app/engines/policy.py"
+find = "\"tier3\": 0.5"
+replace = "\"tier3\": 0.9"
+description = "Спред tier3 завищено з 0.5% до 0.9%."
+
+[[mutant]]
+id = "B-01"
+class = "межа EUR 1 000"
+file = "app/engines/fx.py"
+find = "within = allowance_used_eur + amount_eur <= allowance_total"
+replace = "within = allowance_used_eur + amount_eur < allowance_total"
+description = "Операція рівно на ліміті помилково обкладається спредом."
+
+[[mutant]]
+id = "B-02"
+class = "межа EUR 1 000"
+file = "app/engines/fx.py"
+find = "within = allowance_used_eur + amount_eur <= allowance_total"
+replace = "within = amount_eur <= allowance_total"
+description = "Попереднє використання місячного ліміту не враховується."
+
+[[mutant]]
+id = "B-03"
+class = "межа EUR 1 000"
+file = "app/engines/policy.py"
+find = "\"tier2\": 1000"
+replace = "\"tier2\": 999"
+description = "Безкоштовний ліміт tier2 занижено з EUR1000 до EUR999."
+
+[[mutant]]
+id = "C-01"
+class = "арифметика"
+file = "app/engines/fx.py"
+find = "return policy.RATES_TO_EUR[from_currency] / policy.RATES_TO_EUR[to_currency]"
+replace = "return policy.RATES_TO_EUR[to_currency] / policy.RATES_TO_EUR[from_currency]"
+description = "Крос-курс обернено: валютні коефіцієнти діляться у зворотному порядку."
+
+[[mutant]]
+id = "C-02"
+class = "арифметика"
+file = "app/engines/fx.py"
+find = "spread_amount = gross * spread_pct / 100.0"
+replace = "spread_amount = gross * spread_pct / 1000.0"
+description = "Сума спреду занижена вдесятеро через хибний відсотковий дільник."
+
+[[mutant]]
+id = "C-03"
+class = "арифметика"
+file = "app/engines/fx.py"
+find = "final_amount=gross - spread_amount"
+replace = "final_amount=gross + spread_amount"
+description = "Спред додається до кінцевої суми замість відрахування."
+
+[[mutant]]
+id = "D-01"
+class = "форма результату"
+file = "app/engines/fx.py"
+find = "from_currency=from_currency, to_currency=to_currency, amount=amount,"
+replace = "from_currency=to_currency, to_currency=to_currency, amount=amount,"
+description = "Поле from_currency у результаті містить валюту призначення."
+
+[[mutant]]
+id = "D-02"
+class = "форма результату"
+file = "app/engines/fx.py"
+find = "allowance_applied=within,"
+replace = "allowance_applied=not within,"
+description = "Прапорець застосування allowance інвертовано в результаті."
+
+[[mutant]]
+id = "D-03"
+class = "форма результату"
+file = "app/engines/fx.py"
+find = "round(v, 6) if isinstance(v, float) else v"
+replace = "round(v, 2) if isinstance(v, float) else v"
+description = "Серіалізація втрачає точність: два десяткові знаки замість шести."
