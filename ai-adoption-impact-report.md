@@ -59,7 +59,7 @@ PayPilot · `app/engines/fx.py` · Ship it · 2026-11-28.
 
 Вцілілі generated: **A-01,A-02,A-03,B-03** — всі підміни спредів і заниження ліміту tier2. У контролі й об’єднанні вцілілих немає. `all` означає manual+generated; rewritten не входить. Raw generated score включає rejected-тести; accepted-піднабір окремо не вимірювали.
 
-[Первинні звіти й хеші](reports/mutation-comparison.json) · [HTML-порівняння](reports/mutation-report.html). Прогноз 8/12 і 7/12, факт 12/12 і 8/12: очікувана слабкість форми контролю не підтвердилася. Прогноз збережено [в коміті baseline](https://github.com/roman-olshevskiy/paypilot-hw10/commit/fd22ba5) до виміру; посилання стане доступним після публікації історії.
+[Первинні звіти й хеші](reports/mutation-comparison.json) · [HTML-порівняння](reports/mutation-report.html). Прогноз 8/12 і 7/12, факт 12/12 і 8/12: очікувана слабкість форми контролю не підтвердилася. Прогноз збережено [в коміті baseline](https://github.com/roman-olshevskiy/paypilot-hw10/commit/fd22ba5) до виміру; початкову історію та результати опубліковано в окремій гілці PR.
 
 ## 7. Ціна у двох валютах
 

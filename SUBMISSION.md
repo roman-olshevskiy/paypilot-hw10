@@ -1,6 +1,6 @@
 # ДЗ №10 · Навігація здачі
 
-Статус: локальний комплект і результати підготовлено; у LMS ще не надіслано.
+Статус: [PR№1 відкрито](https://github.com/roman-olshevskiy/paypilot-hw10/pull/1); після merge комплект готовий до здачі. У LMS ще не надіслано.
 
 1. [AI Adoption Impact Report](ai-adoption-impact-report.md): числа, ціна,7 рядків рішення й залишковий ризик.
 2. [Контрольний](tests/manual/test_fx_manual.py), [оригінальний generated](tests/generated/test_fx_generated.py), [переписаний](tests/rewritten/test_fx_rewritten.py) набори.
