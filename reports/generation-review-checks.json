@@ -1,0 +1,12 @@
+{
+  "scope": "Static completeness and evidence check of requested review, no model calls or mutation runs",
+  "function_records": 24,
+  "pytest_cases": 32,
+  "accepted": 11,
+  "rejected": 13,
+  "rows_follow_source_order": true,
+  "original_generated_bytes_unchanged": true,
+  "precommitted_criteria_unchanged": true,
+  "local_links_checked": 21,
+  "human_times_not_fabricated": true
+}

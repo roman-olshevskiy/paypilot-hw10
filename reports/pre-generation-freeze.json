@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-28",
+  "scope": "Offline pre-generation freeze, no model calls or mutation score runs",
+  "head_before_generation": "7178def18af5d60c07b5e7b7695f1c7ed2b8dca3",
+  "commits": {
+    "baseline": "fd22ba5387a43460149e64a7640a967bdb60eb5f",
+    "mutants": "7a1d4c77fccfd6b7f56862ecb1a030a1c19fb9e3",
+    "criteria_and_prompt": "7178def18af5d60c07b5e7b7695f1c7ed2b8dca3"
+  },
+  "mutants": {
+    "count": 12,
+    "classes": {
+      "значення тіру": 3,
+      "межа EUR 1 000": 3,
+      "арифметика": 3,
+      "форма результату": 3
+    },
+    "all_find_unique": true,
+    "all_mutated_modules_parse": true,
+    "mutants_uncommitted": false
+  },
+  "files": {
+    "tests/manual/test_fx_manual.py": {
+      "sha256": "ff4262e58c0583159ec25576fd30099e9b496c569cd8cb87fa01ad45b8a38566",
+      "git_blob": "14a8618f234248dedaa79ed96c37fc52f315e7e3"
+    },
+    "mutants.toml": {
+      "sha256": "8c5a4a0020b39ccdacf8700bab71e1cfe0171d7b07f0842233e7f4c3ccdf5bcc",
+      "git_blob": "690a2fc636c3985de90fa3bce340f6e119323777"
+    },
+    "prompts/review-criteria.md": {
+      "sha256": "a789004f639d305c12f08f4eff0c133bd982ae3f85c34b90236340220bb9e6ba",
+      "git_blob": "276e8920878f9df092e21d856e9350f700163378"
+    },
+    "prompts/generation-prompt.md": {
+      "sha256": "c7092077d5b19799734408a48cceef060239e8b3a793e6440f9fbb32773fe166",
+      "git_blob": "8af1eb3e09212dfa02823e42d4b985d5eeec991d"
+    },
+    ".claude/settings.json": {
+      "sha256": "5c02b6c508e896ea25d9c96a5c395d037b931cf7a9e8e29662e22257a6b79cc4",
+      "git_blob": "b1990715f615a7391bad9ce9592825dec20d66a8"
+    }
+  },
+  "app_and_claude_settings_unchanged": true,
+  "baseline_unchanged_after_freeze": true,
+  "generation_calls": 0,
+  "mutation_score_runs": 0,
+  "git_push_performed": false,
+  "remaining_before_generation": [
+    "Confirm current Anthropic balance and budget",
+    "Authorize the single paid generation",
+    "Publish source-history main only after explicit initial-push permission"
+  ]
+}

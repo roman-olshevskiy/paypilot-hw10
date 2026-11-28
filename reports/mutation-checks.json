@@ -1,0 +1,34 @@
+{
+  "same_12_mutants_in_all_reports": true,
+  "all_mutants_committed_before_generation_and_runs": true,
+  "all_reports_uncommitted_false": true,
+  "control_generated_mutants_app_settings_unchanged": true,
+  "mutation_scores": {
+    "manual": {
+      "killed": 12,
+      "total": 12,
+      "percent": 100.0
+    },
+    "generated": {
+      "killed": 8,
+      "total": 12,
+      "percent": 66.66666666666667
+    },
+    "all": {
+      "killed": 12,
+      "total": 12,
+      "percent": 100.0
+    }
+  },
+  "rewritten_green": {
+    "functions": 5,
+    "pytest_cases": 13
+  },
+  "review_total_minutes": 60,
+  "review_total_is_approximate": true,
+  "per_test_review_minutes_available": false,
+  "human_rewrite_minutes": null,
+  "local_artifact_links_checked": 28,
+  "new_model_calls": 0,
+  "notes": "Native all uses manual+generated, not rewritten. Review decisions were committed before mutation results."
+}

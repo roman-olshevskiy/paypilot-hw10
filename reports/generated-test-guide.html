@@ -1,0 +1,97 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HW10 · Сценарії generated-тестів</title><style>body{margin:0;background:#f5f7fa;color:#17263a;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:32px}article{background:white;padding:24px;margin:20px 0;border-radius:10px}h2{margin:8px 0}.tag{color:#526477;font-size:14px}.note{border-left:3px solid #c79525;padding-left:12px}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f1f4f8;padding:16px}a{color:#175da2}input{padding:12px;width:95%;font:inherit;border:1px solid #c7d3df;border-radius:6px}</style><main><h1>Що перевіряють generated-тести</h1><p><b>24 функції → 32 кейси.</b> Додаткові кейси дають параметри, а не нові функції. Тут перекладено кожен тест у сценарій; <a href="generation-review.html">Рішення accepted/rejected уже в журналі рев’ю</a>.</p><p><b>Умовні назви зараз:</b> TIER=tier1; CUR_A=EUR; CUR_B=USD; _allowance()=EUR500; _over_amount() типово EUR1500. Основні quote-тести використовують один тір.</p><p>Очікуване з policy може змінитися разом із дефектом тарифу. За100% рядкового покриття generated пропустив4/12мутантів; результати й рішення — у журналі.</p><p><a href="../docs/generated-test-guide.md">Markdown</a> · <a href="generation-report.html">Результати прогону</a></p><label>Пошук за сценарієм або назвою функції <input id="q" type="search"></label><article><div class="tag">G-01 · Курс</div><h2>Конвертація EUR→USD</h2><code>test_mid_rate_is_ratio_of_eur_rates</code><p><b>Кроки:</b> Отримати курс EUR→USD.</p><p><b>Очікувано:</b> Курс дорівнює відношенню двох RATES_TO_EUR.</p><p class="note"><b>Джерело очікуваного / межа:</b> Очікуване обчислене з тієї самої policy, яку використовує модуль.</p><details><summary>Оригінальний код функції</summary><pre>def test_mid_rate_is_ratio_of_eur_rates():
+    expected = policy.RATES_TO_EUR[CUR_A] / policy.RATES_TO_EUR[CUR_B]
+    assert fx.mid_rate(CUR_A, CUR_B) == pytest.approx(expected)</pre></details></article><article><div class="tag">G-02 · Курс</div><h2>Конвертація валюти в себе</h2><code>test_mid_rate_same_currency_is_one</code><p><b>Кроки:</b> Отримати курс EUR→EUR.</p><p><b>Очікувано:</b> Курс дорівнює 1.</p><p class="note"><b>Джерело очікуваного / межа:</b> Незалежна математична властивість; тарифів не перевіряє.</p><details><summary>Оригінальний код функції</summary><pre>def test_mid_rate_same_currency_is_one():
+    assert fx.mid_rate(CUR_A, CUR_A) == pytest.approx(1.0)</pre></details></article><article><div class="tag">G-03 · Курс</div><h2>Прямий і зворотний курси</h2><code>test_mid_rate_inverse_pairs_multiply_to_one</code><p><b>Кроки:</b> Перемножити курси EUR→USD та USD→EUR.</p><p><b>Очікувано:</b> Добуток дорівнює 1.</p><p class="note"><b>Джерело очікуваного / межа:</b> Властивість взаємності: обидва курси можуть бути хибними, але взаємно оберненими.</p><details><summary>Оригінальний код функції</summary><pre>def test_mid_rate_inverse_pairs_multiply_to_one():
+    assert fx.mid_rate(CUR_A, CUR_B) * fx.mid_rate(CUR_B, CUR_A) == pytest.approx(1.0)</pre></details></article><article><div class="tag">G-04 · Курс</div><h2>Невідома валюта в курсі</h2><code>test_mid_rate_unknown_currency_raises</code><p><b>Кроки:</b> Перевірити XXX→EUR, EUR→XXX та XXX→YYY.</p><p><b>Очікувано:</b> ValueError з текстом Unknown currency.</p><p class="note"><b>Джерело очікуваного / межа:</b> Три параметризовані кейси; оракул — контракт помилки.</p><details><summary>Оригінальний код функції</summary><pre>def test_mid_rate_unknown_currency_raises(args):
+    with pytest.raises(ValueError, match=&quot;Unknown currency&quot;):
+        fx.mid_rate(*args)</pre></details></article><article><div class="tag">G-05 · Валідація</div><h2>Невідомий тір</h2><code>test_quote_unknown_tier_raises</code><p><b>Кроки:</b> Запросити quote з no-such-tier.</p><p><b>Очікувано:</b> ValueError з текстом Unknown tier.</p><p class="note"><b>Джерело очікуваного / межа:</b> Перевіряє валідацію; подібний сценарій уже є в M-08.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_unknown_tier_raises():
+    with pytest.raises(ValueError, match=&quot;Unknown tier&quot;):
+        fx.quote(100, CUR_A, CUR_B, &quot;no-such-tier&quot;)</pre></details></article><article><div class="tag">G-06 · Валідація</div><h2>Невідома валюта в quote</h2><code>test_quote_unknown_currency_raises</code><p><b>Кроки:</b> Запросити XXX→USD для tier1.</p><p><b>Очікувано:</b> ValueError з текстом Unknown currency.</p><p class="note"><b>Джерело очікуваного / межа:</b> Подібний сценарій уже є в M-08.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_unknown_currency_raises():
+    with pytest.raises(ValueError, match=&quot;Unknown currency&quot;):
+        fx.quote(100, &quot;XXX&quot;, CUR_B, TIER)</pre></details></article><article><div class="tag">G-07 · Безкоштовний ліміт</div><h2>Мала операція без спреду</h2><code>test_quote_within_allowance_has_no_spread</code><p><b>Кроки:</b> Для tier1 конвертувати EUR1→USD.</p><p><b>Очікувано:</b> Allowance застосовано; ставка і сума спреду нульові, final=gross.</p><p class="note"><b>Джерело очікуваного / межа:</b> Нульовий спред задано явно, але gross звірено з fx.mid_rate, а не незалежним числом.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_within_allowance_has_no_spread():
+    q = fx.quote(1.0, CUR_A, CUR_B, TIER)
+    assert _eur(1.0, CUR_A) &lt;= _allowance()
+    assert q.allowance_applied is True
+    assert q.spread_pct == 0.0
+    assert q.spread_amount == 0.0
+    assert q.final_amount == pytest.approx(q.gross_amount)
+    assert q.gross_amount == pytest.approx(1.0 * fx.mid_rate(CUR_A, CUR_B))</pre></details></article><article><div class="tag">G-08 · Безкоштовний ліміт</div><h2>Поля відповідають вхідним даним</h2><code>test_quote_fields_are_echoed</code><p><b>Кроки:</b> Отримати EUR5→USD з уже використаними EUR2.</p><p><b>Очікувано:</b> Повернуто ті самі валюти, суму, тір та usage.</p><p class="note"><b>Джерело очікуваного / межа:</b> Ліміт читається з policy; mid_rate порівнюється з функцією того самого модуля.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_fields_are_echoed():
+    q = fx.quote(5.0, CUR_A, CUR_B, TIER, allowance_used_eur=2.0)
+    assert (q.from_currency, q.to_currency, q.amount, q.tier) == (CUR_A, CUR_B, 5.0, TIER)
+    assert q.allowance_total_eur == _allowance()
+    assert q.allowance_used_before_eur == 2.0
+    assert q.mid_rate == pytest.approx(fx.mid_rate(CUR_A, CUR_B))</pre></details></article><article><div class="tag">G-09 · Безкоштовний ліміт</div><h2>Операція рівно на межі</h2><code>test_quote_exactly_at_allowance_boundary_is_within</code><p><b>Кроки:</b> Взяти ліміт tier1 із policy та конвертувати таку суму.</p><p><b>Очікувано:</b> Allowance=True, spread_amount=0.</p><p class="note"><b>Джерело очікуваного / межа:</b> Зараз це EUR500. Якщо значення ліміту в policy зміниться, вхід тесту зміниться разом із ним.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_exactly_at_allowance_boundary_is_within():
+    amount = _allowance()  # у валюті EUR-еквівалент
+    amount_native = amount / policy.RATES_TO_EUR[CUR_A]
+    q = fx.quote(amount_native, CUR_A, CUR_B, TIER)
+    assert q.allowance_applied is True
+    assert q.spread_amount == 0.0</pre></details></article><article><div class="tag">G-10 · Безкоштовний ліміт</div><h2>Нульова сума</h2><code>test_quote_zero_amount</code><p><b>Кроки:</b> Отримати quote на EUR0→USD.</p><p><b>Очікувано:</b> Gross, spread і final дорівнюють нулю.</p><p class="note"><b>Джерело очікуваного / межа:</b> Явні незалежні нульові очікувані значення.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_zero_amount():
+    q = fx.quote(0.0, CUR_A, CUR_B, TIER)
+    assert q.gross_amount == 0.0
+    assert q.spread_amount == 0.0
+    assert q.final_amount == 0.0</pre></details></article><article><div class="tag">G-11 · Спред понад ліміт</div><h2>Тарифний спред</h2><code>test_quote_over_allowance_charges_tier_spread</code><p><b>Кроки:</b> Узяти ліміт із policy плюс EUR1000; отримати quote.</p><p><b>Очікувано:</b> Ставка збігається з policy; суми відповідають обчисленій формулі.</p><p class="note"><b>Джерело очікуваного / межа:</b> Не фіксує правильний тариф: неправильне значення policy може прийняти за еталон.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_over_allowance_charges_tier_spread():
+    amount = _over_amount()
+    q = fx.quote(amount, CUR_A, CUR_B, TIER)
+    pct = policy.FX_SPREAD_PCT[TIER]
+    assert q.allowance_applied is False
+    assert q.spread_pct == pct
+    assert q.spread_amount == pytest.approx(q.gross_amount * pct / 100.0)
+    assert q.final_amount == pytest.approx(q.gross_amount - q.spread_amount)</pre></details></article><article><div class="tag">G-12 · Спред понад ліміт</div><h2>Ліміт уже вичерпано</h2><code>test_quote_used_allowance_pushes_over_limit</code><p><b>Кроки:</b> Встановити usage рівним ліміту policy та конвертувати EUR1.</p><p><b>Очікувано:</b> Allowance=False, ставка дорівнює policy.</p><p class="note"><b>Джерело очікуваного / межа:</b> Перевіряє врахування usage, але не незалежне значення тарифу.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_used_allowance_pushes_over_limit():
+    used = _allowance()  # ліміт вичерпано
+    q = fx.quote(1.0, CUR_A, CUR_B, TIER, allowance_used_eur=used)
+    assert q.allowance_applied is False
+    assert q.spread_pct == policy.FX_SPREAD_PCT[TIER]</pre></details></article><article><div class="tag">G-13 · Override</div><h2>Явна ставка 2.5%</h2><code>test_quote_spread_override_applies_when_over</code><p><b>Кроки:</b> Перевищити ліміт та передати spread_pct_override=2.5.</p><p><b>Очікувано:</b> Spread_pct=2.5; сума спреду відповідає 2.5% від gross.</p><p class="note"><b>Джерело очікуваного / межа:</b> Ставка 2.5 задана явно; перевірка суми використовує gross із відповіді.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_spread_override_applies_when_over():
+    q = fx.quote(_over_amount(), CUR_A, CUR_B, TIER, spread_pct_override=2.5)
+    assert q.spread_pct == 2.5
+    assert q.spread_amount == pytest.approx(q.gross_amount * 0.025)</pre></details></article><article><div class="tag">G-14 · Override</div><h2>Явна нульова ставка</h2><code>test_quote_spread_override_zero_is_respected</code><p><b>Кроки:</b> Перевищити ліміт та передати override=0.0.</p><p><b>Очікувано:</b> Ставка і сума спреду нульові.</p><p class="note"><b>Джерело очікуваного / межа:</b> Перевіряє, що 0 не підмінюється стандартним тарифом.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_spread_override_zero_is_respected():
+    q = fx.quote(_over_amount(), CUR_A, CUR_B, TIER, spread_pct_override=0.0)
+    assert q.spread_pct == 0.0
+    assert q.spread_amount == 0.0</pre></details></article><article><div class="tag">G-15 · Override</div><h2>Override всередині ліміту</h2><code>test_quote_spread_override_ignored_when_within_allowance</code><p><b>Кроки:</b> Конвертувати EUR1, передавши override=5.0.</p><p><b>Очікувано:</b> Спред лишається нульовим.</p><p class="note"><b>Джерело очікуваного / межа:</b> Явно перевіряє пріоритет безкоштовного ліміту.</p><details><summary>Оригінальний код функції</summary><pre>def test_quote_spread_override_ignored_when_within_allowance():
+    q = fx.quote(1.0, CUR_A, CUR_B, TIER, spread_pct_override=5.0)
+    assert q.spread_pct == 0.0
+    assert q.spread_amount == 0.0</pre></details></article><article><div class="tag">G-16 · Partial allowance</div><h2>Оплата лише частини понад ліміт</h2><code>test_partial_allowance_charges_only_excess_share</code><p><b>Кроки:</b> Для tier1 взяти суму подвійного ліміту; partial_allowance=True.</p><p><b>Очікувано:</b> Спред обчислено лише для перевищення; він менший за спред на всю суму.</p><p class="note"><b>Джерело очікуваного / межа:</b> Очікуване повторює формулу реалізації та використовує policy.</p><details><summary>Оригінальний код функції</summary><pre>def test_partial_allowance_charges_only_excess_share():
+    used = 0.0
+    amount = _over_amount(extra_eur=_allowance() or 100.0, used=used)
+    q = fx.quote(amount, CUR_A, CUR_B, TIER, allowance_used_eur=used,
+                 partial_allowance=True)
+    amount_eur = _eur(amount, CUR_A)
+    charged_share = (amount_eur - (_allowance() - used)) / amount_eur
+    pct = policy.FX_SPREAD_PCT[TIER]
+    assert q.spread_amount == pytest.approx(q.gross_amount * charged_share * pct / 100.0)
+    assert 0 &lt; q.spread_amount &lt; q.gross_amount * pct / 100.0</pre></details></article><article><div class="tag">G-17 · Partial allowance</div><h2>Частковий режим після вичерпання ліміту</h2><code>test_partial_allowance_with_exhausted_limit_charges_everything</code><p><b>Кроки:</b> Встановити usage=ліміт+EUR50 і конвертувати EUR10 з partial=True.</p><p><b>Очікувано:</b> Спред нараховується на всю gross-суму.</p><p class="note"><b>Джерело очікуваного / межа:</b> Тариф для очікуваного береться з runtime policy.</p><details><summary>Оригінальний код функції</summary><pre>def test_partial_allowance_with_exhausted_limit_charges_everything():
+    used = _allowance() + 50.0  # remaining clamps to 0
+    q = fx.quote(10.0, CUR_A, CUR_B, TIER, allowance_used_eur=used,
+                 partial_allowance=True)
+    pct = policy.FX_SPREAD_PCT[TIER]
+    assert q.spread_amount == pytest.approx(q.gross_amount * pct / 100.0)</pre></details></article><article><div class="tag">G-18 · Partial allowance</div><h2>Частковий режим усередині ліміту</h2><code>test_partial_allowance_flag_no_effect_when_within</code><p><b>Кроки:</b> Конвертувати EUR1 з partial=True.</p><p><b>Очікувано:</b> Allowance=True, спред нульовий.</p><p class="note"><b>Джерело очікуваного / межа:</b> Перевіряє безкоштовну операцію з увімкненим режимом.</p><details><summary>Оригінальний код функції</summary><pre>def test_partial_allowance_flag_no_effect_when_within():
+    q = fx.quote(1.0, CUR_A, CUR_B, TIER, partial_allowance=True)
+    assert q.allowance_applied is True
+    assert q.spread_amount == 0.0</pre></details></article><article><div class="tag">G-19 · Partial allowance</div><h2>Порівняння partial=False і partial=True</h2><code>test_partial_allowance_flag_off_charges_full_spread</code><p><b>Кроки:</b> Конвертувати ту саму суму понад ліміт у двох режимах.</p><p><b>Очікувано:</b> Спред із partial=True менший.</p><p class="note"><b>Джерело очікуваного / межа:</b> Тільки порівняння двох результатів; правильні суми не зафіксовані.</p><details><summary>Оригінальний код функції</summary><pre>def test_partial_allowance_flag_off_charges_full_spread():
+    amount = _over_amount()
+    full = fx.quote(amount, CUR_A, CUR_B, TIER)
+    partial = fx.quote(amount, CUR_A, CUR_B, TIER, partial_allowance=True)
+    assert partial.spread_amount &lt; full.spread_amount</pre></details></article><article><div class="tag">G-20 · Серіалізація</div><h2>Поля й округлення словника</h2><code>test_as_dict_contains_all_fields_and_rounds_floats</code><p><b>Кроки:</b> Вручну створити FxQuote з довгими дробами та викликати as_dict().</p><p><b>Очікувано:</b> 1.23456789→1.234568; 0.123456789→0.123457; bool і рядок збережені.</p><p class="note"><b>Джерело очікуваного / межа:</b> Числа округлення незалежні; перелік полів узято із самої dataclass, а не окремого контракту.</p><details><summary>Оригінальний код функції</summary><pre>def test_as_dict_contains_all_fields_and_rounds_floats():
+    q = fx.FxQuote(&quot;A&quot;, &quot;B&quot;, 1.0, 1.23456789, &quot;t&quot;, 0.123456789,
+                   1.0, 0.0, True, 1.0, 0.0, 1.0)
+    d = q.as_dict()
+    assert set(d) == set(fx.FxQuote.__dataclass_fields__)
+    assert d[&quot;mid_rate&quot;] == 1.234568
+    assert d[&quot;spread_pct&quot;] == 0.123457
+    assert d[&quot;allowance_applied&quot;] is True
+    assert d[&quot;tier&quot;] == &quot;t&quot;</pre></details></article><article><div class="tag">G-21 · Серіалізація</div><h2>Словник після quote</h2><code>test_as_dict_from_quote_roundtrip</code><p><b>Кроки:</b> Отримати quote, потім as_dict().</p><p><b>Очікувано:</b> From_currency збережено; final_amount близький до значення об’єкта.</p><p class="note"><b>Джерело очікуваного / межа:</b> Перевіряє перенесення даних; не доводить правильність початкового фінансового результату.</p><details><summary>Оригінальний код функції</summary><pre>def test_as_dict_from_quote_roundtrip():
+    q = fx.quote(1.0, CUR_A, CUR_B, TIER)
+    d = q.as_dict()
+    assert d[&quot;from_currency&quot;] == CUR_A
+    assert d[&quot;final_amount&quot;] == pytest.approx(q.final_amount, abs=1e-6)</pre></details></article><article><div class="tag">G-22 · Перекази</div><h2>Формула комісії переказу</h2><code>test_transfer_fee_formula</code><p><b>Кроки:</b> Для кожного типу переказу обчислити комісію на EUR1234.56.</p><p><b>Очікувано:</b> Поля збігаються з policy; total=flat+percent із округленням.</p><p class="note"><b>Джерело очікуваного / межа:</b> Чотири кейси. Тарифи з тієї самої policy та формула реалізації повторені в очікуваному.</p><details><summary>Оригінальний код функції</summary><pre>def test_transfer_fee_formula(ttype):
+    flat, pct = policy.TRANSFER_FEES[ttype]
+    amount = 1234.56
+    r = fx.transfer_fee(amount, ttype)
+    assert r[&quot;transfer_type&quot;] == ttype
+    assert r[&quot;amount_eur&quot;] == amount
+    assert r[&quot;flat_fee_eur&quot;] == flat
+    assert r[&quot;percent_fee&quot;] == pct
+    assert r[&quot;total_fee_eur&quot;] == round(flat + amount * pct / 100.0, 2)</pre></details></article><article><div class="tag">G-23 · Перекази</div><h2>Комісія на нульову суму</h2><code>test_transfer_fee_zero_amount_is_flat_fee</code><p><b>Кроки:</b> Для кожного типу переказу передати EUR0.</p><p><b>Очікувано:</b> Total дорівнює фіксованій частині тарифу.</p><p class="note"><b>Джерело очікуваного / межа:</b> Чотири кейси. Фіксована частина очікуваного читається з policy.</p><details><summary>Оригінальний код функції</summary><pre>def test_transfer_fee_zero_amount_is_flat_fee(ttype):
+    flat, _ = policy.TRANSFER_FEES[ttype]
+    assert fx.transfer_fee(0.0, ttype)[&quot;total_fee_eur&quot;] == round(flat, 2)</pre></details></article><article><div class="tag">G-24 · Перекази</div><h2>Невідомий тип переказу</h2><code>test_transfer_fee_unknown_type_raises</code><p><b>Кроки:</b> Запросити комісію для no-such-type.</p><p><b>Очікувано:</b> ValueError з текстом Unknown transfer type.</p><p class="note"><b>Джерело очікуваного / межа:</b> Контракт помилки; контрольний набір transfer_fee не перевіряв.</p><details><summary>Оригінальний код функції</summary><pre>def test_transfer_fee_unknown_type_raises():
+    with pytest.raises(ValueError, match=&quot;Unknown transfer type&quot;):
+        fx.transfer_fee(100.0, &quot;no-such-type&quot;)</pre></details></article><p><a href="mutation-report.html">Mutation score:12/12проти8/12 →</a></p></main><script>document.querySelector('#q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();for(const card of document.querySelectorAll('article'))card.hidden=!card.textContent.toLowerCase().includes(q)});</script></html>

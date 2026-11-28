@@ -1,0 +1,19 @@
+{
+  "generated_unchanged": true,
+  "manual_unchanged": true,
+  "mutants_unchanged": true,
+  "rewritten_functions": 5,
+  "rewritten_pytest_cases": 13,
+  "rewritten_passed": 13,
+  "rewrite_mapping": {
+    "G-01": "R-01",
+    "G-16": "R-02",
+    "G-17": "R-03",
+    "G-22": "R-04",
+    "G-23": "R-05"
+  },
+  "rewrite_method": "Local AI-assisted reauthoring from independent requirements; no claim of unaided human writing time",
+  "human_rewrite_minutes": null,
+  "sha256": "b770bcc00060735647cddb9054fa2edd45a69d3bafb35260fc495df723f18b0c",
+  "excluded_from_native_all_set": true
+}

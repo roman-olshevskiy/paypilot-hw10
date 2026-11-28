@@ -1,0 +1,378 @@
+{
+  "sets": {
+    "manual": {
+      "path": "reports/mutants-manual-20261128-172526Z.json",
+      "sha256": "47cbb7f8ab0cb4712a27b168c076f8d48f760630355cc25c06d9732572610e77",
+      "report": {
+        "set": "manual",
+        "paths": [
+          "tests/manual"
+        ],
+        "started_at": "2026-11-28T19:25:26.923104+02:00",
+        "mutants_file": "mutants.toml",
+        "mutants_git": {
+          "committed_at": "2026-11-28T17:54:15+02:00",
+          "commit": "7a1d4c7",
+          "uncommitted": false,
+          "head": "babf075"
+        },
+        "killed": 12,
+        "total": 12,
+        "mutation_score": 1.0,
+        "by_class": {
+          "значення тіру": {
+            "total": 3,
+            "killed": 3
+          },
+          "межа EUR 1 000": {
+            "total": 3,
+            "killed": 3
+          },
+          "арифметика": {
+            "total": 3,
+            "killed": 3
+          },
+          "форма результату": {
+            "total": 3,
+            "killed": 3
+          }
+        },
+        "survived": [],
+        "rows": [
+          {
+            "id": "A-01",
+            "class": "значення тіру",
+            "description": "Спред tier2 завищено з 0.9% до 1.5%.",
+            "killed": true
+          },
+          {
+            "id": "A-02",
+            "class": "значення тіру",
+            "description": "Спред tier1 занижено з 1.5% до 0.9%.",
+            "killed": true
+          },
+          {
+            "id": "A-03",
+            "class": "значення тіру",
+            "description": "Спред tier3 завищено з 0.5% до 0.9%.",
+            "killed": true
+          },
+          {
+            "id": "B-01",
+            "class": "межа EUR 1 000",
+            "description": "Операція рівно на ліміті помилково обкладається спредом.",
+            "killed": true
+          },
+          {
+            "id": "B-02",
+            "class": "межа EUR 1 000",
+            "description": "Попереднє використання місячного ліміту не враховується.",
+            "killed": true
+          },
+          {
+            "id": "B-03",
+            "class": "межа EUR 1 000",
+            "description": "Безкоштовний ліміт tier2 занижено з EUR1000 до EUR999.",
+            "killed": true
+          },
+          {
+            "id": "C-01",
+            "class": "арифметика",
+            "description": "Крос-курс обернено: валютні коефіцієнти діляться у зворотному порядку.",
+            "killed": true
+          },
+          {
+            "id": "C-02",
+            "class": "арифметика",
+            "description": "Сума спреду занижена вдесятеро через хибний відсотковий дільник.",
+            "killed": true
+          },
+          {
+            "id": "C-03",
+            "class": "арифметика",
+            "description": "Спред додається до кінцевої суми замість відрахування.",
+            "killed": true
+          },
+          {
+            "id": "D-01",
+            "class": "форма результату",
+            "description": "Поле from_currency у результаті містить валюту призначення.",
+            "killed": true
+          },
+          {
+            "id": "D-02",
+            "class": "форма результату",
+            "description": "Прапорець застосування allowance інвертовано в результаті.",
+            "killed": true
+          },
+          {
+            "id": "D-03",
+            "class": "форма результату",
+            "description": "Серіалізація втрачає точність: два десяткові знаки замість шести.",
+            "killed": true
+          }
+        ]
+      }
+    },
+    "generated": {
+      "path": "reports/mutants-generated-20261128-172528Z.json",
+      "sha256": "2fe34a0601787c187a74dfa184815450b8bc03ab930e56b74dec25c0194597f0",
+      "report": {
+        "set": "generated",
+        "paths": [
+          "tests/generated"
+        ],
+        "started_at": "2026-11-28T19:25:28.717426+02:00",
+        "mutants_file": "mutants.toml",
+        "mutants_git": {
+          "committed_at": "2026-11-28T17:54:15+02:00",
+          "commit": "7a1d4c7",
+          "uncommitted": false,
+          "head": "babf075"
+        },
+        "killed": 8,
+        "total": 12,
+        "mutation_score": 0.6667,
+        "by_class": {
+          "значення тіру": {
+            "total": 3,
+            "killed": 0
+          },
+          "межа EUR 1 000": {
+            "total": 3,
+            "killed": 2
+          },
+          "арифметика": {
+            "total": 3,
+            "killed": 3
+          },
+          "форма результату": {
+            "total": 3,
+            "killed": 3
+          }
+        },
+        "survived": [
+          "A-01",
+          "A-02",
+          "A-03",
+          "B-03"
+        ],
+        "rows": [
+          {
+            "id": "A-01",
+            "class": "значення тіру",
+            "description": "Спред tier2 завищено з 0.9% до 1.5%.",
+            "killed": false
+          },
+          {
+            "id": "A-02",
+            "class": "значення тіру",
+            "description": "Спред tier1 занижено з 1.5% до 0.9%.",
+            "killed": false
+          },
+          {
+            "id": "A-03",
+            "class": "значення тіру",
+            "description": "Спред tier3 завищено з 0.5% до 0.9%.",
+            "killed": false
+          },
+          {
+            "id": "B-01",
+            "class": "межа EUR 1 000",
+            "description": "Операція рівно на ліміті помилково обкладається спредом.",
+            "killed": true
+          },
+          {
+            "id": "B-02",
+            "class": "межа EUR 1 000",
+            "description": "Попереднє використання місячного ліміту не враховується.",
+            "killed": true
+          },
+          {
+            "id": "B-03",
+            "class": "межа EUR 1 000",
+            "description": "Безкоштовний ліміт tier2 занижено з EUR1000 до EUR999.",
+            "killed": false
+          },
+          {
+            "id": "C-01",
+            "class": "арифметика",
+            "description": "Крос-курс обернено: валютні коефіцієнти діляться у зворотному порядку.",
+            "killed": true
+          },
+          {
+            "id": "C-02",
+            "class": "арифметика",
+            "description": "Сума спреду занижена вдесятеро через хибний відсотковий дільник.",
+            "killed": true
+          },
+          {
+            "id": "C-03",
+            "class": "арифметика",
+            "description": "Спред додається до кінцевої суми замість відрахування.",
+            "killed": true
+          },
+          {
+            "id": "D-01",
+            "class": "форма результату",
+            "description": "Поле from_currency у результаті містить валюту призначення.",
+            "killed": true
+          },
+          {
+            "id": "D-02",
+            "class": "форма результату",
+            "description": "Прапорець застосування allowance інвертовано в результаті.",
+            "killed": true
+          },
+          {
+            "id": "D-03",
+            "class": "форма результату",
+            "description": "Серіалізація втрачає точність: два десяткові знаки замість шести.",
+            "killed": true
+          }
+        ]
+      }
+    },
+    "all": {
+      "path": "reports/mutants-all-20261128-172528Z.json",
+      "sha256": "b729ad9598b313211b30692759f3f68c140a11292f8edc122b9d6e7cb94736e3",
+      "report": {
+        "set": "all",
+        "paths": [
+          "tests/manual",
+          "tests/generated"
+        ],
+        "started_at": "2026-11-28T19:25:28.885285+02:00",
+        "mutants_file": "mutants.toml",
+        "mutants_git": {
+          "committed_at": "2026-11-28T17:54:15+02:00",
+          "commit": "7a1d4c7",
+          "uncommitted": false,
+          "head": "babf075"
+        },
+        "killed": 12,
+        "total": 12,
+        "mutation_score": 1.0,
+        "by_class": {
+          "значення тіру": {
+            "total": 3,
+            "killed": 3
+          },
+          "межа EUR 1 000": {
+            "total": 3,
+            "killed": 3
+          },
+          "арифметика": {
+            "total": 3,
+            "killed": 3
+          },
+          "форма результату": {
+            "total": 3,
+            "killed": 3
+          }
+        },
+        "survived": [],
+        "rows": [
+          {
+            "id": "A-01",
+            "class": "значення тіру",
+            "description": "Спред tier2 завищено з 0.9% до 1.5%.",
+            "killed": true
+          },
+          {
+            "id": "A-02",
+            "class": "значення тіру",
+            "description": "Спред tier1 занижено з 1.5% до 0.9%.",
+            "killed": true
+          },
+          {
+            "id": "A-03",
+            "class": "значення тіру",
+            "description": "Спред tier3 завищено з 0.5% до 0.9%.",
+            "killed": true
+          },
+          {
+            "id": "B-01",
+            "class": "межа EUR 1 000",
+            "description": "Операція рівно на ліміті помилково обкладається спредом.",
+            "killed": true
+          },
+          {
+            "id": "B-02",
+            "class": "межа EUR 1 000",
+            "description": "Попереднє використання місячного ліміту не враховується.",
+            "killed": true
+          },
+          {
+            "id": "B-03",
+            "class": "межа EUR 1 000",
+            "description": "Безкоштовний ліміт tier2 занижено з EUR1000 до EUR999.",
+            "killed": true
+          },
+          {
+            "id": "C-01",
+            "class": "арифметика",
+            "description": "Крос-курс обернено: валютні коефіцієнти діляться у зворотному порядку.",
+            "killed": true
+          },
+          {
+            "id": "C-02",
+            "class": "арифметика",
+            "description": "Сума спреду занижена вдесятеро через хибний відсотковий дільник.",
+            "killed": true
+          },
+          {
+            "id": "C-03",
+            "class": "арифметика",
+            "description": "Спред додається до кінцевої суми замість відрахування.",
+            "killed": true
+          },
+          {
+            "id": "D-01",
+            "class": "форма результату",
+            "description": "Поле from_currency у результаті містить валюту призначення.",
+            "killed": true
+          },
+          {
+            "id": "D-02",
+            "class": "форма результату",
+            "description": "Прапорець застосування allowance інвертовано в результаті.",
+            "killed": true
+          },
+          {
+            "id": "D-03",
+            "class": "форма результату",
+            "description": "Серіалізація втрачає точність: два десяткові знаки замість шести.",
+            "killed": true
+          }
+        ]
+      }
+    }
+  },
+  "scores": {
+    "manual": {
+      "killed": 12,
+      "total": 12,
+      "percent": 100.0
+    },
+    "generated": {
+      "killed": 8,
+      "total": 12,
+      "percent": 66.66666666666667
+    },
+    "all": {
+      "killed": 12,
+      "total": 12,
+      "percent": 100.0
+    }
+  },
+  "same_mutants_commit": "7a1d4c7",
+  "review_committed_before_runs": "db11078",
+  "rewritten_commit_before_runs": "babf075",
+  "rewritten_excluded_from_all": true,
+  "manual_generated_mutants_app_settings_unchanged": true,
+  "additional_model_calls": 0,
+  "human_generated_review_minutes_approx": 60,
+  "human_rewrite_minutes": null,
+  "interpretation": "Generated full line coverage misses tariff and tier2 limit changes; union adds zero mutant kills over the control baseline on this fixed list. Raw generated score includes rejected tests, not just the accepted subset."
+}

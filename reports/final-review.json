@@ -1,0 +1,38 @@
+{
+  "scope": "Final local authored-document and evidence review",
+  "generic_forbidden_terms_matches": 0,
+  "report_unfilled_template_markers": 0,
+  "local_links_checked": 51,
+  "secrets_in_commit_candidates": 0,
+  "immutable_measurement_inputs_unchanged": true,
+  "original_mutation_reports": 3,
+  "fresh_clone_proof": "reports/clean-clone-check.json",
+  "timing_limitations": "User-confirmed sums only; approximately60review+30rewritten minutes; no individual timestamps or per-test breakdown. Original unaided human timer not claimed.",
+  "publication_status": "Pull request1 open; source main unchanged; no LMS submission claimed",
+  "additional_provider_calls": 0,
+  "editorial_pass": {
+    "word_counts": {
+      "ai-adoption-impact-report.md": {
+        "before": 1157,
+        "after": 869
+      },
+      "ai-adoption-impact-report.generic.md": {
+        "before": 511,
+        "after": 417
+      },
+      "docs/generation-review-log.md": {
+        "before": 1358,
+        "after": 891
+      },
+      "PREPARATION.md": {
+        "before": 309,
+        "after": 89
+      }
+    },
+    "local_links_checked": 105,
+    "review_records_preserved": 24,
+    "immutable_inputs_and_raw_results_unchanged": true,
+    "status_wording": "Materials for LMS submission; no claim of actual submission",
+    "generic_domain_matches": 0
+  }
+}

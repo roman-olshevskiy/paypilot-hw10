@@ -1,0 +1,13 @@
+{
+  "control_local_writing_and_review_minutes": 60,
+  "control_writing_review_split_available": false,
+  "generated_review_minutes_approx": 60,
+  "generated_rewrite_and_review_minutes_approx": 30,
+  "generated_human_total_minutes_approx": 90,
+  "per_function_breakdown_available": false,
+  "start_finish_timestamps_available": false,
+  "method": "Explicit user confirmation of combined totals; no invented per-test timers",
+  "generation_machine_minutes": 0.5848166666666667,
+  "confirmed_generation_spend_usd": 0.13,
+  "claude_reported_generation_spend_usd": 0.1310112
+}
