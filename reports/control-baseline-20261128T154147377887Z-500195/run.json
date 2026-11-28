@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-28T15:41:47.377887+00:00",
+  "finished_utc": "2026-11-28T15:41:49.092557+00:00",
+  "interpreter": "D:\\neoversity\\paypilot-hw10\\.venv\\Scripts\\python.exe",
+  "python": "3.12.14",
+  "command": [
+    "D:\\neoversity\\paypilot-hw10\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/manual",
+    "-v",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=D:\\neoversity\\paypilot-hw10\\reports\\control-baseline-20261128T154147377887Z-500195\\pytest.xml"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 1.708066,
+  "test_functions": 8,
+  "test_cases": 20,
+  "counts": {
+    "PASSED": 20,
+    "FAILED": 0,
+    "ERROR": 0,
+    "SKIPPED": 0
+  },
+  "test_file_sha256": "ff4262e58c0583159ec25576fd30099e9b496c569cd8cb87fa01ad45b8a38566",
+  "new_model_calls": 0,
+  "scope": "Real pytest execution of the control baseline on original module. Test runtime is not human writing or review time."
+}

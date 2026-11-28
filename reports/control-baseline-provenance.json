@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-28",
+  "set_label": "manual",
+  "authoring_method": "Codex-assisted control baseline, approved before authoring",
+  "review_status": "user confirmed local writing and review complete",
+  "human_writing_time_minutes": null,
+  "human_review_time_minutes": null,
+  "source_of_expected_values": "Documented tariff/rate constants and public FxQuote result contract; expected numeric values fixed in tests, no runtime policy import or fx.quote oracle",
+  "test_function_count": 8,
+  "pytest_case_count": 20,
+  "generation_calls_claude_code": 0,
+  "mutation_runs": 0,
+  "test_file_sha256": "ff4262e58c0583159ec25576fd30099e9b496c569cd8cb87fa01ad45b8a38566",
+  "scenario_comments": "M-01 through M-08 before each test function; original module comment preserved",
+  "latest_readable_report": "reports/control-baseline-report.html",
+  "human_local_authoring_and_review_minutes": 60,
+  "time_measurement_method": "User-confirmed combined duration; no separate writing/review breakdown or timestamps"
+}

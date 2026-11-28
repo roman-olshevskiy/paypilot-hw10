@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- D:\neoversity\paypilot-hw10\.venv\Scripts\python.exe
+rootdir: D:\neoversity\paypilot-hw10
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 20 items
+
+tests/manual/test_fx_manual.py::test_spread_matches_tier_when_monthly_allowance_is_exceeded[tier1-1.5] PASSED [  5%]
+tests/manual/test_fx_manual.py::test_spread_matches_tier_when_monthly_allowance_is_exceeded[tier2-0.9] PASSED [ 10%]
+tests/manual/test_fx_manual.py::test_spread_matches_tier_when_monthly_allowance_is_exceeded[tier3-0.5] PASSED [ 15%]
+tests/manual/test_fx_manual.py::test_exact_monthly_allowance_is_free_for_each_tier[tier1-500] PASSED [ 20%]
+tests/manual/test_fx_manual.py::test_exact_monthly_allowance_is_free_for_each_tier[tier2-1000] PASSED [ 25%]
+tests/manual/test_fx_manual.py::test_exact_monthly_allowance_is_free_for_each_tier[tier3-5000] PASSED [ 30%]
+tests/manual/test_fx_manual.py::test_tier2_allowance_boundary_is_inclusive[999.99-True-0] PASSED [ 35%]
+tests/manual/test_fx_manual.py::test_tier2_allowance_boundary_is_inclusive[1000.0-True-0] PASSED [ 40%]
+tests/manual/test_fx_manual.py::test_tier2_allowance_boundary_is_inclusive[1000.01-False-0.9] PASSED [ 45%]
+tests/manual/test_fx_manual.py::test_previous_monthly_usage_counts_towards_allowance[10-True-0] PASSED [ 50%]
+tests/manual/test_fx_manual.py::test_previous_monthly_usage_counts_towards_allowance[11-False-0.9] PASSED [ 55%]
+tests/manual/test_fx_manual.py::test_conversion_uses_documented_currency_rates[92-EUR-USD-100] PASSED [ 60%]
+tests/manual/test_fx_manual.py::test_conversion_uses_documented_currency_rates[100-USD-EUR-92] PASSED [ 65%]
+tests/manual/test_fx_manual.py::test_conversion_uses_documented_currency_rates[100-GBP-EUR-117] PASSED [ 70%]
+tests/manual/test_fx_manual.py::test_conversion_uses_documented_currency_rates[23-CHF-PLN-105] PASSED [ 75%]
+tests/manual/test_fx_manual.py::test_tier2_spread_is_deducted_from_converted_amount PASSED [ 80%]
+tests/manual/test_fx_manual.py::test_quote_dictionary_exposes_the_documented_result_fields PASSED [ 85%]
+tests/manual/test_fx_manual.py::test_unknown_currency_or_tier_is_rejected[XXX-USD-tier1-Unknown currency: XXX] PASSED [ 90%]
+tests/manual/test_fx_manual.py::test_unknown_currency_or_tier_is_rejected[EUR-XXX-tier1-Unknown currency: XXX] PASSED [ 95%]
+tests/manual/test_fx_manual.py::test_unknown_currency_or_tier_is_rejected[EUR-USD-unknown-Unknown tier: unknown] PASSED [100%]
+
+- generated xml file: D:\neoversity\paypilot-hw10\reports\control-baseline-20261128T154147377887Z-500195\pytest.xml -
+============================= 20 passed in 0.39s ==============================
