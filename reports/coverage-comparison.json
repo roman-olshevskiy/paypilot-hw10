@@ -1,0 +1,59 @@
+{
+  "manual": {
+    "command": [
+      "D:\\neoversity\\paypilot-hw10\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests/manual",
+      "-p",
+      "no:cacheprovider",
+      "--cov=app.engines.fx",
+      "--cov-report=term-missing",
+      "--cov-report=json:reports/coverage-manual.json",
+      "--junitxml=reports/coverage-manual-pytest.xml"
+    ],
+    "exit_code": 0,
+    "totals": {
+      "covered_lines": 36,
+      "num_statements": 45,
+      "percent_covered": 80.0,
+      "percent_covered_display": "80",
+      "missing_lines": 9,
+      "excluded_lines": 0,
+      "percent_statements_covered": 80.0,
+      "percent_statements_covered_display": "80"
+    },
+    "json": "reports/coverage-manual.json",
+    "log": "reports/coverage-manual.log"
+  },
+  "generated": {
+    "command": [
+      "D:\\neoversity\\paypilot-hw10\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests/generated",
+      "-p",
+      "no:cacheprovider",
+      "--cov=app.engines.fx",
+      "--cov-report=term-missing",
+      "--cov-report=json:reports/coverage-generated.json",
+      "--junitxml=reports/coverage-generated-pytest.xml"
+    ],
+    "exit_code": 0,
+    "totals": {
+      "covered_lines": 45,
+      "num_statements": 45,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "json": "reports/coverage-generated.json",
+    "log": "reports/coverage-generated.log"
+  },
+  "python": "3.12.14",
+  "generated_commit": "c1ebcc98515922942b70b2b68780444c28e2ebc3",
+  "generation_model_calls_added_by_coverage": 0
+}

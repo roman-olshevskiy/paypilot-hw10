@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\neoversity\paypilot-hw10
+configfile: pytest.ini
+plugins: cov-7.1.0
+collected 32 items
+
+tests\generated\test_fx_generated.py ................................    [100%]
+
+- generated xml file: D:\neoversity\paypilot-hw10\reports\coverage-generated-pytest.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+app\engines\fx.py      45      0   100%
+-------------------------------------------------
+TOTAL                  45      0   100%
+Coverage JSON written to file reports/coverage-generated.json
+============================= 32 passed in 0.65s ==============================
