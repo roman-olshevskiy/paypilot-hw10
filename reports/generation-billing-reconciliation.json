@@ -1,0 +1,11 @@
+{
+  "source": "Explicit account-balance confirmation in chat after the single HW10 generation",
+  "confirmed_task_spend_usd": 0.13,
+  "claude_code_reported_usd": 0.13101120000000002,
+  "absolute_difference_usd": 0.00101120000000002,
+  "balance_display_precision_usd": 0.01,
+  "agrees_with_display_precision": true,
+  "note": "Balance readings are rounded to cents; task spend is confirmed to displayed precision, not an exact provider ledger.",
+  "available_balances_published": false,
+  "generation_count": 1
+}
